@@ -78,6 +78,7 @@ function actualizarVia() {
   const via = $('via').value;
   $('ayudaVia').textContent = AYUDA_VIA[via];
   $('filaResumen').hidden = via === 'texto';
+  $('filaIncrustar').hidden = via !== 'email';
 }
 function actualizarTodoElDia() {
   const todo = $('todoElDia').checked;
@@ -200,6 +201,11 @@ function esc(t) {
     .replace(/"/g, '&quot;');
 }
 
+function srcLogo(clave) {
+  if ($('incrustar').checked && LOGOS_INCRUSTADOS[clave]) return LOGOS_INCRUSTADOS[clave];
+  return urlLogo(clave);
+}
+
 function htmlEmail(ev, enlaces, unico, resumen) {
   const fuente = 'font-family:Arial,Helvetica,sans-serif;';
   let filasResumen = '';
@@ -217,7 +223,7 @@ function htmlEmail(ev, enlaces, unico, resumen) {
     `<table role="presentation" align="left" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin:0 8px 8px 0;">` +
     `<tr><td bgcolor="#ffffff" style="background-color:#ffffff;border:1px solid #c5cedb;border-radius:8px;padding:8px 14px;">` +
     `<a href="${esc(url)}" style="${fuente}font-size:14px;font-weight:bold;color:${AZUL};text-decoration:none;display:inline-block;">` +
-    `<img src="${esc(urlLogo(clave))}" width="20" height="20" alt="" style="width:20px;height:20px;border:0;vertical-align:middle;margin-right:8px;">` +
+    `<img src="${esc(srcLogo(clave))}" width="20" height="20" alt="" style="width:20px;height:20px;border:0;vertical-align:middle;margin-right:8px;">` +
     `<span style="vertical-align:middle;">${esc(CALENDARIOS[clave].corto)}</span></a></td></tr></table>`
   )).join('');
 
