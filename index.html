@@ -18,7 +18,8 @@
   </header>
 
   <main class="contenedor">
-    <form id="form" class="tarjeta" novalidate>
+    <form id="form" class="tarjeta formulario" novalidate>
+     <div class="col-form">
       <h2>1. El evento</h2>
 
       <label class="campo">
@@ -60,7 +61,9 @@
         <span>Descripción</span>
         <textarea id="descripcion" rows="3" placeholder="Breve descripción (opcional)"></textarea>
       </label>
+     </div>
 
+     <div class="col-form">
       <h2>2. ¿Por dónde lo vas a mandar?</h2>
       <label class="campo">
         <select id="via">
@@ -75,7 +78,7 @@
         <input type="checkbox" id="resumen" checked> Incluir título, fecha y lugar encima de los botones
       </label>
 
-      <h2>3. Calendarios</h2>
+      <h3>Calendarios</h3>
       <div class="calendarios" id="calendarios">
         <label class="check"><input type="checkbox" value="google" checked> Google Calendar</label>
         <label class="check"><input type="checkbox" value="apple" checked> Apple (iPhone, iPad, Mac)</label>
@@ -87,16 +90,19 @@
 
       <div class="acciones">
         <button type="submit" class="btn">Generar botones</button>
-        <button type="button" class="btn btn-sec" id="copiar" disabled>Copiar</button>
       </div>
-      <p class="estado" id="estado" role="status"></p>
+     </div>
     </form>
 
-    <section class="tarjeta" id="zonaVista" hidden>
-      <h2>Vista previa</h2>
-      <p class="ayuda" id="ayudaVista"></p>
-      <div id="vista" class="vista"></div>
-      <p class="ayuda enlace-unico">Enlace único: <a id="enlaceUnico" target="_blank" rel="noopener"></a></p>
+    <section class="tarjeta zona-vista" id="zonaVista">
+      <div class="cab-vista">
+        <h2>3. Vista previa</h2>
+        <button type="button" class="btn" id="copiar" disabled>Copiar</button>
+      </div>
+      <p class="estado" id="estado" role="status"></p>
+      <p class="ayuda" id="ayudaVista">Rellena los datos y pulsa «Generar botones».</p>
+      <div id="vista" class="vista vacia"></div>
+      <p class="ayuda enlace-unico" id="filaEnlaceUnico" hidden>Enlace único: <a id="enlaceUnico" target="_blank" rel="noopener"></a></p>
     </section>
   </main>
 

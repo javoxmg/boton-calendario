@@ -154,7 +154,9 @@ function generar() {
   vista.querySelectorAll('a').forEach((a) => { a.target = '_blank'; a.rel = 'noopener'; });
   $('enlaceUnico').href = unico;
   $('enlaceUnico').textContent = 'abrir página con todos los calendarios';
-  $('zonaVista').hidden = false;
+  $('filaEnlaceUnico').hidden = false;
+  // En el móvil, llevar la vista hasta la vista previa
+  if (window.matchMedia('(max-width: 859px)').matches) $('zonaVista').scrollIntoView({ behavior: 'smooth' });
   $('copiar').disabled = false;
   formCambiado = false;
 
