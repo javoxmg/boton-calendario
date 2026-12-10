@@ -34,18 +34,27 @@
   const cals = ORDEN_CALENDARIOS.slice();
 
   const cont = document.getElementById('botones');
-  const nuevoBoton = (texto, onClick, href) => {
+  const nuevoBoton = (texto, onClick, href, logo) => {
     const a = document.createElement('a');
-    a.className = 'btn btn-cal';
-    a.textContent = texto;
+    a.className = 'btn-cal';
+    if (logo) {
+      const img = document.createElement('img');
+      img.src = logo; img.alt = '';
+      a.appendChild(img);
+    } else {
+      const ico = document.createElement('span');
+      ico.className = 'ico'; ico.textContent = '📅';
+      a.appendChild(ico);
+    }
+    a.appendChild(document.createTextNode(texto));
     if (href) { a.href = href; a.rel = 'noopener'; }
     else { a.href = '#'; a.addEventListener('click', (e) => { e.preventDefault(); onClick(); }); }
     cont.appendChild(a);
   };
 
   cals.forEach((c) => {
-    if (c === 'apple') nuevoBoton(CALENDARIOS.apple.nombre, () => descargarICS(ev));
-    else nuevoBoton(CALENDARIOS[c].nombre, null, enlaceCalendario(c, ev));
+    if (c === 'apple') nuevoBoton(CALENDARIOS.apple.nombre, () => descargarICS(ev), null, urlLogo(c));
+    else nuevoBoton(CALENDARIOS[c].nombre, null, enlaceCalendario(c, ev), urlLogo(c));
   });
   nuevoBoton('Otro calendario (.ics)', () => descargarICS(ev));
 

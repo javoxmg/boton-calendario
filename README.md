@@ -19,8 +19,7 @@ Web sencilla para generar botones de «Añade el evento a tu calendario» y pega
 | Calendario | Cómo funciona |
 |---|---|
 | Google Calendar | Enlace que abre Google Calendar con el evento listo para guardar |
-| Outlook / Teams (trabajo) | Enlace a Outlook 365. Teams usa este mismo calendario |
-| Outlook.com (personal) | Enlace a Outlook.com |
+| Outlook / Teams | Enlace a Outlook 365 (cuentas institucionales). Teams usa este mismo calendario |
 | Yahoo | Enlace a Yahoo Calendar |
 | Apple | Enlace a `evento.html?...&ics=1`, que genera y descarga un archivo `.ics` |
 
@@ -41,3 +40,6 @@ La página del enlace único (`evento.html`) muestra siempre todos los calendari
 - `js/cal.js`: enlaces de cada calendario y archivo `.ics`.
 - `css/style.css`: estilos con los colores del logo.
 - `vendor/flatpickr/`: selector de fecha y hora en español.
+- `img/`: logos de los calendarios en PNG (de [gilbarbara/logos](https://github.com/gilbarbara/logos), CC0, y [vscode-icons](https://github.com/vscode-icons/vscode-icons), MIT).
+
+Outlook.com (cuentas personales) está programado pero desactivado; se reactiva añadiendo `outlook` a `ORDEN_CALENDARIOS` en `js/cal.js` y la casilla en `index.html`.

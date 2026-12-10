@@ -4,11 +4,15 @@
 const CALENDARIOS = {
   google:    { nombre: 'Google Calendar',              corto: 'Google' },
   apple:     { nombre: 'Apple (iPhone, iPad, Mac)',     corto: 'Apple' },
-  office365: { nombre: 'Outlook / Teams (cuenta del instituto o del trabajo)', corto: 'Outlook / Teams' },
-  outlook:   { nombre: 'Outlook personal (Hotmail, Outlook.com)', corto: 'Outlook personal' },
+  office365: { nombre: 'Outlook / Teams',                corto: 'Outlook / Teams' },
+  // Outlook.com (cuentas personales) está desactivado: se puede volver a añadir aquí y en ORDEN_CALENDARIOS
+  outlook:   { nombre: 'Outlook.com (cuenta personal)', corto: 'Outlook.com' },
   yahoo:     { nombre: 'Yahoo Calendar',                corto: 'Yahoo' },
 };
-const ORDEN_CALENDARIOS = ['google', 'apple', 'office365', 'outlook', 'yahoo'];
+const ORDEN_CALENDARIOS = ['google', 'apple', 'office365', 'yahoo'];
+
+// Logo de cada calendario (PNG en img/, para que se vea también en el correo)
+function urlLogo(clave) { return urlBase() + 'img/' + clave + '.png'; }
 
 // URL pública por defecto (se usa si la web se abre como archivo local)
 const URL_PUBLICA = 'https://javoxmg.github.io/boton-calendario/';

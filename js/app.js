@@ -213,9 +213,10 @@ function htmlEmail(ev, enlaces, unico, resumen) {
   // Cada botón es una tabla alineada a la izquierda: así se recolocan en varias líneas en el móvil
   const botones = enlaces.map(({ clave, url }) => (
     `<table role="presentation" align="left" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin:0 8px 8px 0;">` +
-    `<tr><td bgcolor="${AZUL}" style="background-color:${AZUL};border-radius:6px;padding:10px 16px;">` +
-    `<a href="${esc(url)}" style="${fuente}font-size:14px;font-weight:bold;color:#ffffff;text-decoration:none;display:inline-block;">` +
-    `${esc(CALENDARIOS[clave].corto)}</a></td></tr></table>`
+    `<tr><td bgcolor="#ffffff" style="background-color:#ffffff;border:1px solid #c5cedb;border-radius:8px;padding:8px 14px;">` +
+    `<a href="${esc(url)}" style="${fuente}font-size:14px;font-weight:bold;color:${AZUL};text-decoration:none;display:inline-block;">` +
+    `<img src="${esc(urlLogo(clave))}" width="20" height="20" alt="" style="width:20px;height:20px;border:0;vertical-align:middle;margin-right:8px;">` +
+    `<span style="vertical-align:middle;">${esc(CALENDARIOS[clave].corto)}</span></a></td></tr></table>`
   )).join('');
 
   return (

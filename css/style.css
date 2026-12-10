@@ -112,7 +112,22 @@ body {
 .dato a { color: var(--azul-medio); word-break: break-all; }
 .descripcion { white-space: pre-wrap; color: #333; margin-top: 12px; }
 .botones { display: grid; gap: 10px; }
-.btn-cal { padding: 14px 18px; font-size: 1.05rem; }
+.btn-cal {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--azul);
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid #c5cedb;
+  border-radius: 10px;
+}
+.btn-cal:hover { border-color: var(--azul-medio); background: var(--azul-claro); }
+.btn-cal img { width: 28px; height: 28px; object-fit: contain; }
+.btn-cal .ico { width: 28px; text-align: center; font-size: 22px; }
 .aviso {
   background: var(--azul-claro);
   border-left: 4px solid var(--azul-medio);
