@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Añadir al calendario · IES Virgen de la Calle</title>
+  <link rel="icon" href="logo-ies.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="pagina-evento">
+  <header class="cabecera">
+    <img src="logo-ies.png" alt="IES Virgen de la Calle" class="logo">
+    <div>
+      <h1>Añade el evento a tu calendario</h1>
+      <p class="sub">IES Virgen de la Calle</p>
+    </div>
+  </header>
+
+  <main class="contenedor estrecho">
+    <section class="tarjeta" id="ficha" hidden>
+      <h2 id="evTitulo"></h2>
+      <p class="dato" id="evFecha"></p>
+      <p class="dato" id="evLugar" hidden></p>
+      <p class="descripcion" id="evDesc" hidden></p>
+
+      <p class="aviso" id="avisoICS" hidden>
+        Se está descargando el evento. Si no se abre solo, pulsa el botón de Apple de abajo.
+      </p>
+
+      <h3>Elige tu calendario</h3>
+      <div class="botones" id="botones"></div>
+      <p class="ayuda">Los botones de Apple y «Otro calendario» descargan un archivo .ics que se abre con la app de calendario del dispositivo (iPhone, Mac, Outlook de escritorio, Thunderbird…).</p>
+    </section>
+
+    <section class="tarjeta" id="errorEvento" hidden>
+      <h2>Enlace no válido</h2>
+      <p>Este enlace está incompleto o dañado. Pide a quien te lo envió que lo genere de nuevo.</p>
+    </section>
+  </main>
+
+  <footer class="pie">IES Virgen de la Calle</footer>
+
+  <script src="js/cal.js"></script>
+  <script src="js/evento.js"></script>
+</body>
+</html>

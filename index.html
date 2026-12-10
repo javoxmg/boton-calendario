@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Botones de calendario · IES Virgen de la Calle</title>
+  <link rel="icon" href="logo-ies.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="cabecera">
+    <img src="logo-ies.png" alt="IES Virgen de la Calle" class="logo">
+    <div>
+      <h1>Botones «Añadir al calendario»</h1>
+      <p class="sub">IES Virgen de la Calle · Crea botones para que todos apunten la cita</p>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <form id="form" class="tarjeta" novalidate>
+      <h2>1. El evento</h2>
+
+      <label class="campo">
+        <span>Nombre del evento *</span>
+        <input type="text" id="titulo" required placeholder="Ej.: Claustro de evaluación">
+      </label>
+
+      <label class="check">
+        <input type="checkbox" id="todoElDia"> Todo el día
+      </label>
+
+      <div class="fila">
+        <label class="campo">
+          <span>Día de inicio *</span>
+          <input type="date" id="fechaInicio" required>
+        </label>
+        <label class="campo solo-hora">
+          <span>Hora de inicio *</span>
+          <input type="time" id="horaInicio" required step="300">
+        </label>
+      </div>
+      <div class="fila">
+        <label class="campo">
+          <span>Día de fin</span>
+          <input type="date" id="fechaFin">
+        </label>
+        <label class="campo solo-hora">
+          <span>Hora de fin *</span>
+          <input type="time" id="horaFin" required step="300">
+        </label>
+      </div>
+
+      <label class="campo">
+        <span>Lugar o enlace de la reunión</span>
+        <input type="text" id="lugar" placeholder="Ej.: Sala de profesores / enlace de Teams">
+      </label>
+
+      <label class="campo">
+        <span>Descripción</span>
+        <textarea id="descripcion" rows="3" placeholder="Breve descripción (opcional)"></textarea>
+      </label>
+
+      <h2>2. ¿Por dónde lo vas a mandar?</h2>
+      <label class="campo">
+        <select id="via">
+          <option value="email">Email (botones con formato)</option>
+          <option value="teams">Teams (lista de enlaces)</option>
+          <option value="texto">WhatsApp / Telegram / SMS (texto con un enlace)</option>
+        </select>
+      </label>
+      <p class="ayuda" id="ayudaVia"></p>
+
+      <label class="check" id="filaResumen">
+        <input type="checkbox" id="resumen" checked> Incluir título, fecha y lugar encima de los botones
+      </label>
+
+      <h2>3. Calendarios</h2>
+      <div class="calendarios" id="calendarios">
+        <label class="check"><input type="checkbox" value="google" checked> Google Calendar</label>
+        <label class="check"><input type="checkbox" value="apple" checked> Apple (iPhone, iPad, Mac)</label>
+        <label class="check"><input type="checkbox" value="office365" checked> Outlook / Teams (cuenta del trabajo)</label>
+        <label class="check"><input type="checkbox" value="outlook" checked> Outlook.com (cuenta personal)</label>
+        <label class="check"><input type="checkbox" value="yahoo"> Yahoo Calendar</label>
+      </div>
+
+      <p class="error" id="error" role="alert"></p>
+
+      <div class="acciones">
+        <button type="submit" class="btn">Generar botones</button>
+        <button type="button" class="btn btn-sec" id="copiar" disabled>Copiar</button>
+      </div>
+      <p class="estado" id="estado" role="status"></p>
+    </form>
+
+    <section class="tarjeta" id="zonaVista" hidden>
+      <h2>Vista previa</h2>
+      <p class="ayuda" id="ayudaVista"></p>
+      <div id="vista" class="vista"></div>
+      <p class="ayuda enlace-unico">Enlace único: <a id="enlaceUnico" target="_blank" rel="noopener"></a></p>
+    </section>
+  </main>
+
+  <footer class="pie">IES Virgen de la Calle · No se guarda ningún dato: todo viaja en los propios enlaces.</footer>
+
+  <script src="js/cal.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
