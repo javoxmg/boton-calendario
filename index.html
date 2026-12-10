@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Botones de calendario · IES Virgen de la Calle</title>
   <link rel="icon" href="logo-ies.png">
+  <link rel="stylesheet" href="vendor/flatpickr/flatpickr.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -32,21 +33,21 @@
       <div class="fila">
         <label class="campo">
           <span>Día de inicio *</span>
-          <input type="date" id="fechaInicio" required>
+          <input type="text" id="fechaInicio" required placeholder="dd/mm/aaaa">
         </label>
         <label class="campo solo-hora">
           <span>Hora de inicio *</span>
-          <input type="time" id="horaInicio" required step="300">
+          <input type="text" id="horaInicio" required placeholder="hh:mm">
         </label>
       </div>
       <div class="fila">
         <label class="campo">
           <span>Día de fin</span>
-          <input type="date" id="fechaFin">
+          <input type="text" id="fechaFin" placeholder="dd/mm/aaaa">
         </label>
         <label class="campo solo-hora">
           <span>Hora de fin *</span>
-          <input type="time" id="horaFin" required step="300">
+          <input type="text" id="horaFin" required placeholder="hh:mm">
         </label>
       </div>
 
@@ -78,8 +79,8 @@
       <div class="calendarios" id="calendarios">
         <label class="check"><input type="checkbox" value="google" checked> Google Calendar</label>
         <label class="check"><input type="checkbox" value="apple" checked> Apple (iPhone, iPad, Mac)</label>
-        <label class="check"><input type="checkbox" value="office365" checked> Outlook / Teams (cuenta del trabajo)</label>
-        <label class="check"><input type="checkbox" value="outlook" checked> Outlook.com (cuenta personal)</label>
+        <label class="check"><input type="checkbox" value="office365" checked> Outlook / Teams (cuenta del instituto o del trabajo)</label>
+        <label class="check"><input type="checkbox" value="outlook" checked> Outlook personal (Hotmail, Outlook.com)</label>
         <label class="check"><input type="checkbox" value="yahoo"> Yahoo Calendar</label>
       </div>
 
@@ -102,6 +103,8 @@
 
   <footer class="pie">IES Virgen de la Calle · No se guarda ningún dato: todo viaja en los propios enlaces.</footer>
 
+  <script src="vendor/flatpickr/flatpickr.min.js"></script>
+  <script src="vendor/flatpickr/es.js"></script>
   <script src="js/cal.js"></script>
   <script src="js/app.js"></script>
 </body>

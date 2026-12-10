@@ -24,11 +24,15 @@ Web sencilla para generar botones de «Añade el evento a tu calendario» y pega
 | Yahoo | Enlace a Yahoo Calendar |
 | Apple | Enlace a `evento.html?...&ics=1`, que genera y descarga un archivo `.ics` |
 
+La página del enlace único (`evento.html`) muestra siempre todos los calendarios, aunque en el generador se hayan desmarcado algunos.
+
 ## Cómo está hecho
 
 - HTML, CSS y JavaScript sin dependencias. Se publica con GitHub Pages.
 - No hay servidor ni base de datos: los datos del evento viajan dentro de los enlaces.
 - Las horas se guardan en UTC, así que cada persona ve el evento en su hora local.
+- El enlace único para WhatsApp/SMS se acorta con [is.gd](https://is.gd). Si is.gd no responde, se usa el enlace largo.
+- Selector de fecha y hora: [flatpickr](https://flatpickr.js.org) (licencia MIT), incluido en `vendor/flatpickr/`.
 
 ## Archivos
 
@@ -36,3 +40,4 @@ Web sencilla para generar botones de «Añade el evento a tu calendario» y pega
 - `evento.html` + `js/evento.js`: página del enlace único y descarga del `.ics`.
 - `js/cal.js`: enlaces de cada calendario y archivo `.ics`.
 - `css/style.css`: estilos con los colores del logo.
+- `vendor/flatpickr/`: selector de fecha y hora en español.

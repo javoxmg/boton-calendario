@@ -14,14 +14,30 @@ const AYUDA_VIA = {
 let ultimo = null;   // { via, html, texto }
 let formCambiado = false;
 
+/* ---------- Selectores de fecha y hora en español (flatpickr) ---------- */
+const opcFecha = {
+  locale: 'es', dateFormat: 'Y-m-d', altInput: true, altFormat: 'd/m/Y',
+  allowInput: true, disableMobile: true,
+};
+const opcHora = {
+  locale: 'es', enableTime: true, noCalendar: true, dateFormat: 'H:i',
+  time_24hr: true, minuteIncrement: 5, allowInput: true, disableMobile: true,
+};
+const fp = {
+  fechaInicio: flatpickr($('fechaInicio'), { ...opcFecha, onChange: alCambiarFechaInicio }),
+  fechaFin: flatpickr($('fechaFin'), { ...opcFecha, onChange: () => { finManual = true; marcarCambio(); } }),
+  horaInicio: flatpickr($('horaInicio'), { ...opcHora, onChange: alCambiarHoraInicio }),
+  horaFin: flatpickr($('horaFin'), { ...opcHora, onChange: marcarCambio }),
+};
+
 /* ---------- Estado inicial ---------- */
 (function iniciar() {
   const manana = new Date(Date.now() + 86400000);
   const ymd = manana.getFullYear() + '-' + pad(manana.getMonth() + 1) + '-' + pad(manana.getDate());
-  $('fechaInicio').value = ymd;
-  $('fechaFin').value = ymd;
-  $('horaInicio').value = '10:00';
-  $('horaFin').value = '11:00';
+  fp.fechaInicio.setDate(ymd, false);
+  fp.fechaFin.setDate(ymd, false);
+  fp.horaInicio.setDate('10:00', false);
+  fp.horaFin.setDate('11:00', false);
   actualizarVia();
   actualizarTodoElDia();
 })();
@@ -29,20 +45,28 @@ let formCambiado = false;
 $('via').addEventListener('change', () => { actualizarVia(); if (ultimo) generar(); });
 $('todoElDia').addEventListener('change', actualizarTodoElDia);
 
-$('fechaInicio').addEventListener('change', () => {
-  if (!$('fechaFin').value || $('fechaFin').value < $('fechaInicio').value) {
-    $('fechaFin').value = $('fechaInicio').value;
-  }
-});
-$('horaInicio').addEventListener('change', () => {
-  // Mantener 1 hora de duración por defecto si la hora de fin queda antes
-  const ini = $('horaInicio').value;
-  if (!ini) return;
-  if ($('fechaFin').value === $('fechaInicio').value && $('horaFin').value <= ini) {
-    const [h, m] = ini.split(':').map(Number);
-    $('horaFin').value = pad(Math.min(h + 1, 23)) + ':' + pad(h + 1 > 23 ? 59 : m);
-  }
-});
+let finManual = false;   // true si el usuario ha elegido a mano el día de fin
+function marcarCambio() { formCambiado = true; }
+
+// Al elegir el día de inicio, el de fin pasa a ser el mismo si quedaba antes
+function alCambiarFechaInicio() {
+  marcarCambio();
+  const fi = $('fechaInicio').value;
+  finManual = false;
+  fp.fechaFin.setDate(fi, false);
+  alCambiarHoraInicio();
+}
+
+// Al elegir la hora de inicio, la de fin se pone una hora más tarde
+function alCambiarHoraInicio() {
+  marcarCambio();
+  const fi = $('fechaInicio').value, hi = $('horaInicio').value;
+  if (!fi || !hi) return;
+  const fin = new Date(new Date(fi + 'T' + hi).getTime() + 3600000);
+  const ymdFin = fin.getFullYear() + '-' + pad(fin.getMonth() + 1) + '-' + pad(fin.getDate());
+  if (!finManual) fp.fechaFin.setDate(ymdFin, false);
+  if ($('fechaFin').value === ymdFin) fp.horaFin.setDate(pad(fin.getHours()) + ':' + pad(fin.getMinutes()), false);
+}
 
 $('form').addEventListener('input', () => { formCambiado = true; });
 $('form').addEventListener('change', () => { formCambiado = true; });
@@ -138,7 +162,34 @@ function generar() {
   if (largos) {
     $('estado').textContent = '⚠️ La descripción es muy larga y algunos enlaces podrían fallar. Prueba a acortarla.';
   }
+  if (via === 'texto') acortarParaTexto(ultimo, ev, unico);
   return true;
+}
+
+/* ---------- Acortar el enlace único para WhatsApp/SMS ---------- */
+const cacheCortos = new Map();
+function acortarParaTexto(obj, ev, unico) {
+  const pintar = () => {
+    if (ultimo !== obj) return;
+    $('vista').textContent = obj.texto;
+  };
+  if (cacheCortos.has(unico)) {
+    obj.texto = textoPlano(ev, cacheCortos.get(unico));
+    pintar();
+    return;
+  }
+  $('estado').textContent = 'Acortando el enlace…';
+  obj.promesa = acortarURL(unico).then((corto) => {
+    if (ultimo !== obj) return;
+    if (corto) {
+      cacheCortos.set(unico, corto);
+      obj.texto = textoPlano(ev, corto);
+      pintar();
+      $('estado').textContent = 'Enlace acortado.';
+    } else {
+      $('estado').textContent = '⚠️ No se pudo acortar el enlace; se usará el enlace largo (funciona igual).';
+    }
+  });
 }
 
 /* ---------- Plantillas ---------- */
@@ -204,6 +255,7 @@ async function copiar() {
   if (!ultimo || formCambiado) {
     if (!generar()) return;
   }
+  if (ultimo.promesa) await ultimo.promesa;
   try {
     if (ultimo.html) await copiarHTML(ultimo.html);
     else await navigator.clipboard.writeText(ultimo.texto);

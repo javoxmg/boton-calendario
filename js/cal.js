@@ -4,8 +4,8 @@
 const CALENDARIOS = {
   google:    { nombre: 'Google Calendar',              corto: 'Google' },
   apple:     { nombre: 'Apple (iPhone, iPad, Mac)',     corto: 'Apple' },
-  office365: { nombre: 'Outlook / Teams (cuenta del trabajo)', corto: 'Outlook / Teams' },
-  outlook:   { nombre: 'Outlook.com (cuenta personal)', corto: 'Outlook.com' },
+  office365: { nombre: 'Outlook / Teams (cuenta del instituto o del trabajo)', corto: 'Outlook / Teams' },
+  outlook:   { nombre: 'Outlook personal (Hotmail, Outlook.com)', corto: 'Outlook personal' },
   yahoo:     { nombre: 'Yahoo Calendar',                corto: 'Yahoo' },
 };
 const ORDEN_CALENDARIOS = ['google', 'apple', 'office365', 'outlook', 'yahoo'];
@@ -159,8 +159,27 @@ function paramsDeEvento(ev, cals) {
   if (cals && cals.length) p.set('c', cals.join(','));
   return p;
 }
-function urlPaginaEvento(ev, cals) {
-  return urlBase() + 'evento.html?' + paramsDeEvento(ev, cals).toString();
+function urlPaginaEvento(ev) {
+  return urlBase() + 'evento.html?' + paramsDeEvento(ev, null).toString();
+}
+
+/* Acortar un enlace con is.gd (JSONP, sin servidor propio). Si falla, devuelve null. */
+function acortarURL(url) {
+  return new Promise((resolve) => {
+    const cb = '__isgd' + Date.now() + Math.floor(Math.random() * 1000);
+    const s = document.createElement('script');
+    const fin = (valor) => {
+      clearTimeout(t);
+      delete window[cb];
+      s.remove();
+      resolve(valor);
+    };
+    const t = setTimeout(() => fin(null), 6000);
+    window[cb] = (datos) => fin(datos && datos.shorturl ? datos.shorturl : null);
+    s.onerror = () => fin(null);
+    s.src = 'https://is.gd/create.php?format=json&callback=' + cb + '&url=' + encodeURIComponent(url);
+    document.head.appendChild(s);
+  });
 }
 function urlDescargaICS(ev) {
   const p = paramsDeEvento(ev, null);

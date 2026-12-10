@@ -30,10 +30,8 @@
     d.textContent = ev.descripcion;
   }
 
-  // Calendarios: los elegidos al generar, o todos si no se indicó ninguno
-  let cals = (p.get('c') || '').split(',').filter((c) => CALENDARIOS[c]);
-  if (!cals.length) cals = ORDEN_CALENDARIOS.slice();
-  cals = ORDEN_CALENDARIOS.filter((c) => cals.includes(c));
+  // La página del enlace único muestra siempre todos los calendarios
+  const cals = ORDEN_CALENDARIOS.slice();
 
   const cont = document.getElementById('botones');
   const nuevoBoton = (texto, onClick, href) => {

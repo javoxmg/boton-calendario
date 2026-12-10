@@ -128,3 +128,11 @@ body {
   .cabecera h1 { font-size: 1.1rem; }
   .fila { flex-direction: column; gap: 0; }
 }
+
+/* Selector de fecha y hora (flatpickr) con los colores del instituto */
+.flatpickr-day.selected, .flatpickr-day.selected:hover,
+.flatpickr-day.startRange, .flatpickr-day.endRange {
+  background: var(--azul);
+  border-color: var(--azul);
+}
+.flatpickr-day.today { border-color: var(--azul-medio); }
