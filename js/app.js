@@ -78,7 +78,6 @@ function actualizarVia() {
   const via = $('via').value;
   $('ayudaVia').textContent = AYUDA_VIA[via];
   $('filaResumen').hidden = via === 'texto';
-  $('filaIncrustar').hidden = via !== 'email';
 }
 function actualizarTodoElDia() {
   const todo = $('todoElDia').checked;
@@ -201,9 +200,9 @@ function esc(t) {
     .replace(/"/g, '&quot;');
 }
 
+// Los logos del correo van incrustados (base64) para que Outlook no los bloquee al pegarlos
 function srcLogo(clave) {
-  if ($('incrustar').checked && LOGOS_INCRUSTADOS[clave]) return LOGOS_INCRUSTADOS[clave];
-  return urlLogo(clave);
+  return LOGOS_INCRUSTADOS[clave] || urlLogo(clave);
 }
 
 function htmlEmail(ev, enlaces, unico, resumen) {
