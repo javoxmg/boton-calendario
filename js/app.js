@@ -207,33 +207,45 @@ function srcLogo(clave) {
 
 function htmlEmail(ev, enlaces, unico, resumen) {
   const fuente = 'font-family:Arial,Helvetica,sans-serif;';
+  const GRIS = '#5b6577', LINEA = '#e3e8f0', PILDORA = '#eef2f8';
+  const icono = (src, t) => `<img src="${src}" width="${t}" height="${t}" alt="" style="width:${t}px;height:${t}px;border:0;vertical-align:middle;">`;
+  const linea = (src, texto) => (
+    `<tr><td style="${fuente}font-size:14px;color:${GRIS};padding:0 0 3px 0;">` +
+    `${icono(src, 16)}<span style="vertical-align:middle;padding-left:7px;">${esc(texto)}</span></td></tr>`
+  );
+
   let filasResumen = '';
   if (resumen) {
-    filasResumen += `<tr><td style="${fuente}font-size:16px;font-weight:bold;color:${AZUL};padding:0 0 4px 0;">${esc(ev.titulo)}</td></tr>`;
-    filasResumen += `<tr><td style="${fuente}font-size:14px;color:#333333;padding:0 0 2px 0;">🗓️ ${esc(fechaLegible(ev))}</td></tr>`;
-    if (ev.lugar) {
-      filasResumen += `<tr><td style="${fuente}font-size:14px;color:#333333;padding:0 0 2px 0;">📍 ${esc(ev.lugar)}</td></tr>`;
-    }
-    filasResumen += `<tr><td style="font-size:0;line-height:0;height:10px;">&nbsp;</td></tr>`;
+    const { dia, hora } = partesFecha(ev);
+    filasResumen += `<tr><td style="${fuente}font-size:17px;font-weight:bold;color:${AZUL};padding:0 0 6px 0;">${esc(ev.titulo)}</td></tr>`;
+    filasResumen += linea(ICONOS_INCRUSTADOS.calendario, dia);
+    if (hora) filasResumen += linea(ICONOS_INCRUSTADOS.reloj, hora);
+    if (ev.lugar) filasResumen += linea(ICONOS_INCRUSTADOS.chincheta, ev.lugar);
   }
+  const estiloFrase = resumen ? `padding:12px 0 10px 0;border-top:1px solid ${LINEA};` : 'padding:2px 0 10px 0;';
+  const separacion = resumen ? `<tr><td style="font-size:0;line-height:0;height:11px;">&nbsp;</td></tr>` : '';
 
-  // Cada botón es una tabla alineada a la izquierda: así se recolocan en varias líneas en el móvil
+  // Píldoras: cada una es una tabla alineada a la izquierda para que se recoloquen en el móvil
   const botones = enlaces.map(({ clave, url }) => (
     `<table role="presentation" align="left" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin:0 8px 8px 0;">` +
-    `<tr><td bgcolor="#ffffff" style="background-color:#ffffff;border:1px solid #c5cedb;border-radius:8px;padding:8px 14px;">` +
+    `<tr><td bgcolor="${PILDORA}" style="background-color:${PILDORA};border-radius:999px;padding:8px 16px;">` +
     `<a href="${esc(url)}" style="${fuente}font-size:14px;font-weight:bold;color:${AZUL};text-decoration:none;display:inline-block;">` +
-    `<img src="${esc(srcLogo(clave))}" width="20" height="20" alt="" style="width:20px;height:20px;border:0;vertical-align:middle;margin-right:8px;">` +
-    `<span style="vertical-align:middle;">${esc(CALENDARIOS[clave].corto)}</span></a></td></tr></table>`
+    `${icono(esc(srcLogo(clave)), 18)}<span style="vertical-align:middle;padding-left:8px;">${esc(CALENDARIOS[clave].corto)}</span></a>` +
+    `</td></tr></table>`
   )).join('');
 
+  // Fondo blanco forzado en la tarjeta para que se vea bien en modo oscuro
   return (
-    `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;border-left:4px solid ${AZUL_MEDIO};">` +
-    `<tr><td style="padding:8px 0 8px 14px;">` +
+    `<table role="presentation" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="background-color:#ffffff;border:1px solid ${LINEA};border-radius:10px;border-collapse:separate;">` +
+    `<tr><td valign="top" bgcolor="#ffffff" style="background-color:#ffffff;padding:18px 0 18px 18px;border-radius:10px 0 0 10px;">` +
+    `<img src="${ICONOS_INCRUSTADOS.chimenea}" width="32" alt="" style="width:32px;height:auto;border:0;"></td>` +
+    `<td bgcolor="#ffffff" style="background-color:#ffffff;padding:16px 20px 10px 16px;border-radius:0 10px 10px 0;">` +
     `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">` +
-    filasResumen +
-    `<tr><td style="${fuente}font-size:15px;font-weight:bold;color:${AZUL};padding:0 0 8px 0;">📅 Añade el evento a tu calendario:</td></tr>` +
+    filasResumen + separacion +
+    `<tr><td style="${fuente}font-size:14px;font-weight:bold;color:${AZUL};${estiloFrase}">` +
+    `${icono(ICONOS_INCRUSTADOS.calendarioMas, 18)}<span style="vertical-align:middle;padding-left:7px;">Añade el evento a tu calendario</span></td></tr>` +
     `<tr><td>${botones}</td></tr>` +
-    `<tr><td style="${fuente}font-size:12px;color:#666666;padding:2px 0 0 0;">¿Usas otro calendario? <a href="${esc(unico)}" style="color:${AZUL_MEDIO};">Más opciones</a></td></tr>` +
+    `<tr><td style="${fuente}font-size:12px;color:${GRIS};padding:0 0 6px 0;">¿Usas otro calendario? <a href="${esc(unico)}" style="color:${AZUL_MEDIO};">Más opciones</a></td></tr>` +
     `</table></td></tr></table>`
   );
 }

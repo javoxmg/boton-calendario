@@ -10,18 +10,22 @@
 
   document.title = ev.titulo + ' · Añadir al calendario';
   document.getElementById('evTitulo').textContent = ev.titulo;
-  document.getElementById('evFecha').textContent = '🗓️ ' + fechaLegible(ev);
+  const { dia, hora } = partesFecha(ev);
+  document.getElementById('evDia').textContent = dia;
+  if (hora) {
+    document.getElementById('filaHora').hidden = false;
+    document.getElementById('evHora').textContent = hora;
+  }
   if (ev.lugar) {
-    const l = document.getElementById('evLugar');
-    l.hidden = false;
+    document.getElementById('evLugar').hidden = false;
+    const l = document.getElementById('evLugarTxt');
     // Si el lugar es un enlace (p. ej. reunión de Teams), lo mostramos como enlace
     if (/^https?:\/\/\S+$/.test(ev.lugar)) {
-      l.textContent = '📍 ';
       const a = document.createElement('a');
       a.href = ev.lugar; a.textContent = ev.lugar; a.rel = 'noopener';
       l.appendChild(a);
     } else {
-      l.textContent = '📍 ' + ev.lugar;
+      l.textContent = ev.lugar;
     }
   }
   if (ev.descripcion) {
@@ -42,9 +46,9 @@
       img.src = logo; img.alt = '';
       a.appendChild(img);
     } else {
-      const ico = document.createElement('span');
-      ico.className = 'ico'; ico.textContent = '📅';
-      a.appendChild(ico);
+      const img = document.createElement('img');
+      img.src = 'img/iconos/calendario-mas.svg'; img.alt = '';
+      a.appendChild(img);
     }
     a.appendChild(document.createTextNode(texto));
     if (href) { a.href = href; a.rel = 'noopener'; }

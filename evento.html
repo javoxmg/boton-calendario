@@ -18,19 +18,23 @@
   </header>
 
   <main class="contenedor estrecho">
-    <section class="tarjeta" id="ficha" hidden>
+    <section class="tarjeta ficha" id="ficha" hidden>
+     <img src="img/chimenea.png" alt="" class="chimenea">
+     <div class="ficha-cuerpo">
       <h2 id="evTitulo"></h2>
-      <p class="dato" id="evFecha"></p>
-      <p class="dato" id="evLugar" hidden></p>
+      <p class="dato"><img src="img/iconos/calendario.svg" alt="" class="ico-dato"><span id="evDia"></span></p>
+      <p class="dato" id="filaHora" hidden><img src="img/iconos/reloj.svg" alt="" class="ico-dato"><span id="evHora"></span></p>
+      <p class="dato" id="evLugar" hidden><img src="img/iconos/chincheta.svg" alt="" class="ico-dato"><span id="evLugarTxt"></span></p>
       <p class="descripcion" id="evDesc" hidden></p>
 
       <p class="aviso" id="avisoICS" hidden>
         Se está descargando el evento. Si no se abre solo, pulsa el botón de Apple de abajo.
       </p>
 
-      <h3>Elige tu calendario</h3>
+      <h3 class="frase-cal"><img src="img/iconos/calendario-mas.svg" alt="" class="ico-dato">Añade el evento a tu calendario</h3>
       <div class="botones" id="botones"></div>
       <p class="ayuda">Los botones de Apple y «Otro calendario» descargan un archivo .ics que se abre con la app de calendario del dispositivo (iPhone, Mac, Outlook de escritorio, Thunderbird…).</p>
+     </div>
     </section>
 
     <section class="tarjeta" id="errorEvento" hidden>

@@ -241,3 +241,20 @@ function fechaLegible(ev) {
   return 'Del ' + fDia.format(ev.inicio) + ', ' + fHora.format(ev.inicio) +
     ', al ' + fDia.format(ev.fin) + ', ' + fHora.format(ev.fin);
 }
+
+/* Fecha y hora por separado, para mostrarlas en dos líneas */
+function partesFecha(ev) {
+  const fDia = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const fDiaUTC = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const fHora = new Intl.DateTimeFormat('es-ES', { hour: '2-digit', minute: '2-digit' });
+  if (ev.todoElDia) {
+    if (ev.diaInicio === ev.diaFin) {
+      return { dia: capitalizar(fDiaUTC.format(new Date(ev.diaInicio + 'T00:00:00Z'))), hora: 'Todo el día' };
+    }
+    return { dia: fechaLegible(ev), hora: null };
+  }
+  if (fDia.format(ev.inicio) === fDia.format(ev.fin)) {
+    return { dia: capitalizar(fDia.format(ev.inicio)), hora: fHora.format(ev.inicio) + ' – ' + fHora.format(ev.fin) };
+  }
+  return { dia: fechaLegible(ev), hora: null };
+}
