@@ -254,12 +254,12 @@ function htmlTeams(ev, enlaces, resumen) {
   let h = '';
   if (resumen) {
     const { dia, hora } = partesFecha(ev);
-    h += `<p><b>${esc(ev.titulo)}</b><br>${esc(dia)}`;
-    if (hora) h += `<br>${esc(hora)}`;
-    if (ev.lugar) h += `<br>${esc(ev.lugar)}`;
+    h += `<p><b>${esc(ev.titulo)}</b><br>🗓️ ${esc(dia)}`;
+    if (hora) h += `<br>🕙 ${esc(hora)}`;
+    if (ev.lugar) h += `<br>📍 ${esc(ev.lugar)}`;
     h += '</p>';
   }
-  h += '<p><b>Añade el evento a tu calendario:</b><br>';
+  h += '<p><b>📅 Añade el evento a tu calendario:</b><br>';
   h += enlaces.map(({ clave, url }) => `<a href="${esc(url)}">${esc(CALENDARIOS[clave].corto)}</a>`).join(' &nbsp;|&nbsp; ');
   h += '</p>';
   return h;
