@@ -7,7 +7,7 @@ const MAX_URL = 2000;
 
 const AYUDA_VIA = {
   email: 'Se copian los botones con formato. Pégalos directamente en el cuerpo del correo (Outlook, Gmail…).',
-  teams: 'Se copia una lista de enlaces con nombre. Pégala en el chat o en la publicación de Teams.',
+  teams: 'Se copia el texto con los enlaces en una línea. Pégalo en el chat o en la publicación de Teams.',
   texto: 'Se copia un texto corto con un único enlace a una página con todos los calendarios.',
 };
 
@@ -253,13 +253,15 @@ function htmlEmail(ev, enlaces, unico, resumen) {
 function htmlTeams(ev, enlaces, resumen) {
   let h = '';
   if (resumen) {
-    h += `<p><b>${esc(ev.titulo)}</b><br>🗓️ ${esc(fechaLegible(ev))}`;
-    if (ev.lugar) h += `<br>📍 ${esc(ev.lugar)}`;
+    const { dia, hora } = partesFecha(ev);
+    h += `<p><b>${esc(ev.titulo)}</b><br>${esc(dia)}`;
+    if (hora) h += `<br>${esc(hora)}`;
+    if (ev.lugar) h += `<br>${esc(ev.lugar)}`;
     h += '</p>';
   }
-  h += '<p><b>📅 Añade el evento a tu calendario:</b></p><ul>';
-  h += enlaces.map(({ clave, url }) => `<li><a href="${esc(url)}">${esc(CALENDARIOS[clave].nombre)}</a></li>`).join('');
-  h += '</ul>';
+  h += '<p><b>Añade el evento a tu calendario:</b><br>';
+  h += enlaces.map(({ clave, url }) => `<a href="${esc(url)}">${esc(CALENDARIOS[clave].corto)}</a>`).join(' &nbsp;|&nbsp; ');
+  h += '</p>';
   return h;
 }
 
