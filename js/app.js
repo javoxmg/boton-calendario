@@ -200,10 +200,9 @@ function esc(t) {
     .replace(/"/g, '&quot;');
 }
 
-// Los logos del correo van incrustados (base64) para que Outlook no los bloquee al pegarlos
-function srcLogo(clave) {
-  return LOGOS_INCRUSTADOS[clave] || urlLogo(clave);
-}
+// Las imágenes del correo se sirven desde esta misma web (img/), no van incrustadas
+function urlIcono(nombre) { return urlBase() + 'img/iconos/' + nombre + '.png'; }
+const urlChimenea = () => urlBase() + 'img/chimenea.png';
 
 function htmlEmail(ev, enlaces, unico, resumen) {
   const fuente = 'font-family:Arial,Helvetica,sans-serif;';
@@ -211,16 +210,16 @@ function htmlEmail(ev, enlaces, unico, resumen) {
   const icono = (src, t) => `<img src="${src}" width="${t}" height="${t}" alt="" style="width:${t}px;height:${t}px;border:0;vertical-align:middle;">`;
   const linea = (src, texto) => (
     `<tr><td style="${fuente}font-size:14px;color:${GRIS};padding:0 0 3px 0;">` +
-    `${icono(src, 16)}<span style="vertical-align:middle;padding-left:7px;">${esc(texto)}</span></td></tr>`
+    `${icono(esc(src), 16)}<span style="vertical-align:middle;padding-left:7px;">${esc(texto)}</span></td></tr>`
   );
 
   let filasResumen = '';
   if (resumen) {
     const { dia, hora } = partesFecha(ev);
     filasResumen += `<tr><td style="${fuente}font-size:17px;font-weight:bold;color:${AZUL};padding:0 0 6px 0;">${esc(ev.titulo)}</td></tr>`;
-    filasResumen += linea(ICONOS_INCRUSTADOS.calendario, dia);
-    if (hora) filasResumen += linea(ICONOS_INCRUSTADOS.reloj, hora);
-    if (ev.lugar) filasResumen += linea(ICONOS_INCRUSTADOS.chincheta, ev.lugar);
+    filasResumen += linea(urlIcono('calendario'), dia);
+    if (hora) filasResumen += linea(urlIcono('reloj'), hora);
+    if (ev.lugar) filasResumen += linea(urlIcono('chincheta'), ev.lugar);
   }
   const estiloFrase = resumen ? `padding:12px 0 10px 0;border-top:1px solid ${LINEA};` : 'padding:2px 0 10px 0;';
   const separacion = resumen ? `<tr><td style="font-size:0;line-height:0;height:11px;">&nbsp;</td></tr>` : '';
@@ -230,7 +229,7 @@ function htmlEmail(ev, enlaces, unico, resumen) {
     `<table role="presentation" align="left" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin:0 8px 8px 0;">` +
     `<tr><td bgcolor="${PILDORA}" style="background-color:${PILDORA};border-radius:999px;padding:8px 16px;">` +
     `<a href="${esc(url)}" style="${fuente}font-size:14px;font-weight:bold;color:${AZUL};text-decoration:none;display:inline-block;">` +
-    `${icono(esc(srcLogo(clave)), 18)}<span style="vertical-align:middle;padding-left:8px;">${esc(CALENDARIOS[clave].corto)}</span></a>` +
+    `${icono(esc(urlLogo(clave)), 18)}<span style="vertical-align:middle;padding-left:8px;">${esc(CALENDARIOS[clave].corto)}</span></a>` +
     `</td></tr></table>`
   )).join('');
 
@@ -238,12 +237,12 @@ function htmlEmail(ev, enlaces, unico, resumen) {
   return (
     `<table role="presentation" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="background-color:#ffffff;border:1px solid ${LINEA};border-radius:10px;border-collapse:separate;">` +
     `<tr><td valign="top" bgcolor="#ffffff" style="background-color:#ffffff;padding:18px 0 18px 18px;border-radius:10px 0 0 10px;">` +
-    `<img src="${ICONOS_INCRUSTADOS.chimenea}" width="32" alt="" style="width:32px;height:auto;border:0;"></td>` +
+    `<img src="${esc(urlChimenea())}" width="32" alt="" style="width:32px;height:auto;border:0;"></td>` +
     `<td bgcolor="#ffffff" style="background-color:#ffffff;padding:16px 20px 10px 16px;border-radius:0 10px 10px 0;">` +
     `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">` +
     filasResumen + separacion +
     `<tr><td style="${fuente}font-size:14px;font-weight:bold;color:${AZUL};${estiloFrase}">` +
-    `${icono(ICONOS_INCRUSTADOS.calendarioMas, 18)}<span style="vertical-align:middle;padding-left:7px;">Añade el evento a tu calendario</span></td></tr>` +
+    `${icono(esc(urlIcono('calendario-mas')), 18)}<span style="vertical-align:middle;padding-left:7px;">Añade el evento a tu calendario</span></td></tr>` +
     `<tr><td>${botones}</td></tr>` +
     `<tr><td style="${fuente}font-size:12px;color:${GRIS};padding:0 0 6px 0;">¿Usas otro calendario? <a href="${esc(unico)}" style="color:${AZUL_MEDIO};">Más opciones</a></td></tr>` +
     `</table></td></tr></table>`
